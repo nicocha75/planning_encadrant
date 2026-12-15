@@ -1,0 +1,106 @@
+=== Changelog CSV Group Viewer ===
+
+Version 3.30 (13 décembre 2026) - Sécurité et tests
+======================================================
+
+SÉCURITÉ
+--------
+- Ajout de validation MIME explicite avec wp_check_filetype_and_ext()
+- Vérification que .htaccess est bien créé et lisible
+- Message d'avertissement si stockage dans dossier public
+- Création sécurisée des fichiers de protection avec vérification des permissions
+- Utilisation de rtrim() au lieu de trim() pour préserver les tabulations finales
+
+CODE PROPRE
+-----------
+- Suppression de l'inclusion redondante de csv-handler.php
+- Correction des comparaisons == vers === pour plus de rigueur
+- Utilisation cohérente d'esc_html() partout
+- Nettoyage du dead code (debug_log non utilisé)
+
+TESTS UNITAIRES
+---------------
+- Ajout complet du système de tests PHPUnit
+- 25+ tests unitaires couvrant :
+  * Calcul de dates (samedi actuel/suivant)
+  * Parsing CSV (délimiteurs, formats de date)
+  * Traitement des lignes et groupes
+  * Validation d'upload (extension, taille, MIME)
+  * Rendu HTML (échappement, structure)
+- Fichiers fixtures pour tests variés
+- Configuration PHPUnit complète
+
+DOCUMENTATION
+-------------
+- Génération d'un README.txt complet avec changelog
+- Ajout de documentation technique détaillée
+- Notes sur la sécurité Nginx/IIS
+- Instructions d'installation et d'utilisation
+
+Version 3.29 (12 décembre 2026) - Tableau samedi suivant
+==========================================================
+
+FONCTIONNALITÉS
+---------------
+- Ajout d'un second tableau compact pour le samedi suivant (+7 jours)
+- Affichage de tous les groupes (avec "Aucun" si vide)
+- Calcul automatique du samedi +7 à partir du samedi actuel
+
+Version 3.28 (11 décembre 2026) - Sécurité et délimiteur
+==========================================================
+
+SÉCURITÉ
+--------
+- Ajout de current_user_can() sur la page admin
+- Protection du debug log réservé aux administrateurs
+- Upload avec validation plus stricte (extension .csv, taille max 5 Mo)
+- Renommage aléatoire des fichiers uploadés
+- Stockage dans dossier privé protégé par .htaccess
+
+CODE
+----
+- Correction de la fonction csv_group_viewer_get_delimiter()
+- Utilisation réelle du délimiteur configuré
+
+Version 3.27 (10 décembre 2026) - Délimiteur et dates
+======================================================
+
+FONCTIONNALITÉS
+---------------
+- Parsing CSV avec délimiteur configurable (virgule, point-virgule, tabulation)
+- Correspondance de date flexible (JJ/MM, JJ.MM, JJ-MM, avec/sans zéro)
+
+CODE
+----
+- Renommage de csv_group_viewer_get_next_saturday() en csv_group_viewer_get_saturday()
+- Harmonisation des textes sur "samedi concerné"
+
+Version 3.26 (09 décembre 2026) - Hygiène du code
+=================================================
+
+HYGIÈNE DU CODE
+---------------
+- Utilisation de plugin_dir_path() au lieu d'ABSPATH hardcoded
+- Validation de la gestion fopen() avec if ($handle)
+- Acceptation de l'index 0 pour la ligne d'en-tête
+- Limitation de l'aperçu à 50 lignes (compte total non limité)
+- Suppression du double return dans shortcode-display.php
+
+Version 3.25 - Délimiteur configurable
+======================================
+
+FONCTIONNALITÉS
+---------------
+- Ajout de l'option de délimiteur CSV
+- Support des délimiteurs : virgule, point-virgule, tabulation
+
+Version 3.0 - Premier lancement
+===============================
+
+FONCTIONNALITÉS DE BASE
+-----------------------
+- Upload de fichier CSV
+- Sélection de la ligne d'en-tête
+- Affichage des attributions de groupe
+- Tableau avec encadrants par groupe
+- Support des groupes : Balade, Groupe 1-5, Sportif

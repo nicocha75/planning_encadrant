@@ -1,0 +1,19 @@
+# Résultats des tests
+*.log
+coverage.xml
+coverage.html
+clover.xml
+test-results/
+
+# Cache de PHPUnit
+phpunit.cache/
+
+# Fichiers générés par les tests
+fixtures/*.csv~
+
+# Rapports de couverture
+.travis.yml
+circle.yml
+
+# Logs
+*.log

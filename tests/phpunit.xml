@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit
+    backupGlobals="false"
+    backupStaticAttributes="false"
+    bootstrap="bootstrap.php"
+    colors="true"
+    convertErrorsToExceptions="true"
+    convertNoticesToExceptions="true"
+    convertWarningsToExceptions="true"
+    processIsolation="false"
+    stopOnFailure="false"
+    syntaxCheck="true"
+    verbose="true"
+>
+    <testsuite name="CSV Group Viewer Tests">
+        <directory suffix=".php">./</directory>
+        <filter>
+            <whitelist>
+                <directory>./../includes/</directory>
+            </whitelist>
+        </filter>
+    </testsuite>
+
+    <!-- Configuration pour WordPress -->
+    <php>
+        <const name="WP_DEBUG" value="true"/>
+        <const name="WP_DEBUG_LOG" value="true"/>
+        <const name="WP_MEMORY_LIMIT" value="512M"/>
+        <env name="PHPUNIT_WP_VERSION" value="6.4"/>
+    </php>
+
+</phpunit>
