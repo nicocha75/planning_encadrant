@@ -1,0 +1,26 @@
+{
+    "total": 22,
+    "passed": 19,
+    "failed": [
+        {
+            "class": "CSV_Functions_Test",
+            "method": "test_find_target_column_matches_date",
+            "file": "csv-functions-test.php",
+            "message": "La colonne Date doit \u00eatre \u00e0 l'index 2, got: -1"
+        },
+        {
+            "class": "CSV_Functions_Test",
+            "method": "test_process_rows_stops_on_empty_name",
+            "file": "csv-functions-test.php",
+            "message": "Seule une personne doit \u00eatre assign\u00e9e au groupe Balade, got: 0"
+        },
+        {
+            "class": "CSV_Functions_Test",
+            "method": "test_process_rows_ignores_invalid_groups",
+            "file": "csv-functions-test.php",
+            "message": "Seule une personne doit \u00eatre assign\u00e9e au groupe Balade, got: 0"
+        }
+    ],
+    "skipped": [],
+    "start_time": 1797427820
+}
