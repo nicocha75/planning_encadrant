@@ -2,8 +2,8 @@
 /**
  * Plugin Name: CSV Group Viewer
  * Description: Lit un fichier CSV pour afficher les attributions de groupe pour le samedi concerné dans un tableau.
- * Version: 3.30.0
- * Author: OpenCode Agent
+ * Version: 3.31.0
+ * Author: Nicolas Charrier
  */
 
 if (!defined('ABSPATH')) {

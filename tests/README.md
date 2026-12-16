@@ -143,6 +143,6 @@ Pour ces cas, utilisez :
 
 ## 📝 Version actuelle du plugin
 
-- **Version :** 3.30
+- **Version :** 3.31.0
 - **Format :** Sémantique (MAJEUR.MINEUR.CORRECTIF)
-- **Tags Git :** `v3.30`
+- **Tags Git :** `v3.31.0`

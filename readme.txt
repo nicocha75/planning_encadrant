@@ -1,9 +1,9 @@
 === CSV Group Viewer ===
 
-Contributors: OpenCode Agent
+Contributors: Nicolas Charrier
 Tested up to: 6.4
 Requires at least: 5.0
-Stable tag: 3.30
+Stable tag: 3.31
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 

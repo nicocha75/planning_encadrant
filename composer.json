@@ -1,8 +1,8 @@
 {
-    "name": "opencode/csv-group-viewer",
+    "name": "nicolascharrier/csv-group-viewer",
     "description": "Tests unitaires pour CSV Group Viewer",
     "type": "wordpress-plugin",
-    "version": "3.30",
+    "version": "3.31.0",
     "require-dev": {
         "phpunit/phpunit": "^9.0",
         "wp-coding-standards/wpcs": "^3.1"
