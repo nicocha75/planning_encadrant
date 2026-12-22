@@ -63,7 +63,7 @@ function csv_group_viewer_display() {
     // Recherche de l'index de la colonne correspondant à la date cible
     list($target_col_index, $found_date_val) = csv_group_viewer_find_target_column($header_line, $target_date_csv);
 
-    if ($target_col_index === -1) {
+    if ($target_col_index === null) {
         $message = "<p>La date du samedi ($target_date_csv) n'a pas été trouvée dans la ligne d'en-tête sélectionnée.</p>";
 
         // Le détail de l'en-tête n'est affiché qu'aux administrateurs.
@@ -123,22 +123,57 @@ function csv_group_viewer_display() {
     $output .= "</tbody>";
     $output .= "</table>";
 
-    // --- Tableau compact : encadrants du samedi suivant (+7 jours) ---
-    $next_saturday = clone $saturday;
-    $next_saturday->modify('+7 days');
-    $next_target_date  = $next_saturday->format('d/m');
-    $next_display_date = $next_saturday->format('d/m/Y');
-    list($next_col_index) = csv_group_viewer_find_target_column($header_line, $next_target_date);
+    // --- Sélection du samedi pour le tableau compact ---
+    // Calculer plusieurs samedi à partir de la date courante
+    $saturday_base = clone $saturday; // samedi courant (date de base)
+    
+    // Options de samedi disponibles (offset en jours depuis le samedi de base)
+    $saturday_options = [];
+    $saturday_labels = [];
+    for ($offset = 0; $offset <= 28; $offset += 7) {
+        $d = clone $saturday_base;
+        $d->modify("+$offset days");
+        $key = $offset;
+        $saturday_options[$key] = $d;
+        $saturday_labels[$key] = $d->format('d/m') . ' (' . $d->format('l') . ')';
+    }
+    
+    // Index par défaut : +7 jours (samedi suivant)
+    $default_saturday_index = 7;
+    $selected_saturday_offset = isset($_GET['csv_saturday']) && is_numeric($_GET['csv_saturday']) 
+        && array_key_exists((int)$_GET['csv_saturday'], $saturday_options) 
+        ? (int)$_GET['csv_saturday'] 
+        : $default_saturday_index;
+    $selected_saturday = $saturday_options[$selected_saturday_offset];
+    $selected_target_date  = $selected_saturday->format('d/m');
+    $selected_display_date = $selected_saturday->format('d/m/Y');
+    
+    // Utilisation de la date sélectionnée pour le tableau compact
+    $selected_col_index = csv_group_viewer_find_target_column($header_line, $selected_target_date)[0];
 
-    $output .= "<h4 style='margin-top: 24px;'>Les encadrants pour le samedi suivant ($next_display_date)</h4>";
+    // Générer les options de date pour le formulaire (placé au-dessus du tableau compact)
+    $date_options_html = '<select name="csv_saturday" style="padding: 5px; font-size: 13px;" onchange="window.location.href=\''.$_SERVER['REQUEST_URI'].'\'+\'&csv_saturday=\'+this.value;">';
+    foreach ($saturday_options as $offset => $sat_date) {
+        $selected = ($offset == $selected_saturday_offset) ? " selected" : "";
+        $date_options_html .= "<option value=\"$offset\"$selected>" . $saturday_labels[$offset] . "</option>";
+    }
+    $date_options_html .= '</select>';
 
-    if ($next_col_index === -1) {
-        $output .= "<p style='font-size: 13px;'><em>Aucune colonne trouvée pour le samedi $next_target_date.</em></p>";
+    $output .= "<h4 style='margin-top: 24px;'>Les encadrants pour le samedi $selected_display_date</h4>";
+
+    // Afficher le sélecteur de date AU-DESSUS du tableau compact
+    $output .= "<p style='font-size: 12px; margin: 8px 0;'>" . sprintf(
+        __('Sélectionner un autre samedi : %s'),
+        $date_options_html
+    ) . "</p>";
+
+    if ($selected_col_index === null) {
+        $output .= "<p style='font-size: 13px; margin-left: 20px;'><em>Aucune colonne trouvée pour le samedi $selected_target_date.</em></p>";
     } else {
         // Utilisation des mêmes données que le tableau principal si possible, sinon re-traitement
-        $next_data = csv_group_viewer_process_rows($lines, $header_line_index, $next_col_index, $delimiter);
-        $next_groups    = $next_data['groups'];
-        $next_group_map = $next_data['group_map'];
+        $selected_data = csv_group_viewer_process_rows($lines, $header_line_index, $selected_col_index, $delimiter);
+        $selected_groups    = $selected_data['groups'];
+        $selected_group_map = $selected_data['group_map'];
 
         // Tous les groupes sont affichés, comme dans le tableau principal.
         $output .= "<table class='csv-groups-table csv-groups-table-compact' style='border-collapse: collapse; width: 100%; max-width: 520px; border: 1px solid #ddd; margin-top: 8px; font-family: sans-serif; font-size: 13px;'>";
@@ -150,22 +185,28 @@ function csv_group_viewer_display() {
         $output .= "</thead>";
         $output .= "<tbody>";
 
-        $next_count = 0;
-        foreach ($next_group_map as $name) {
-            $people      = isset($next_groups[$name]) ? $next_groups[$name] : [];
-            $bg_color    = ($next_count % 2 === 0) ? "#ffffff" : "#f9f9f9";
+        $selected_count = 0;
+        foreach ($selected_group_map as $name) {
+            $people      = isset($selected_groups[$name]) ? $selected_groups[$name] : [];
+            $bg_color    = ($selected_count % 2 === 0) ? "#ffffff" : "#f9f9f9";
             $people_list = empty($people) ? "Aucun" : implode('<br>', array_map('esc_html', $people));
 
             $output .= "<tr style='background-color: $bg_color;'>";
             $output .= "<td style='border: 1px solid #ddd; padding: 6px 8px; font-weight: bold;'>" . esc_html($name) . "</td>";
             $output .= "<td style='border: 1px solid #ddd; padding: 6px 8px; line-height: 1.4;'>" . $people_list . "</td>";
             $output .= "</tr>";
-            $next_count++;
+            $selected_count++;
         }
 
         $output .= "</tbody>";
         $output .= "</table>";
     }
+
+    // Afficher le sélecteur de date en dessous du tableau
+//    $output .= "<p style='font-size: 12px; margin-top: 8px;'>" . sprintf(
+//        __('Sélectionner un autre samedi : %s'),
+//        $date_options_html
+//    ) . "</p>";
 
     return $output;
 }

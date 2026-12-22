@@ -15,7 +15,12 @@ if (!defined('ABSPATH')) {
 function csv_group_viewer_get_saturday() {
     // wp_timezone() utilise le fuseau horaire configuré dans WordPress
     // (évite un décalage d'un jour autour de minuit, PHP étant en UTC sous WP).
-    $today = new DateTime('today', wp_timezone());
+    // Utiliser @ pour suppressor les warnings et fournir un fallback en cas d'échec.
+    $tz = @wp_timezone();
+    if (!$tz) {
+        $tz = new DateTimeZone('UTC');
+    }
+    $today = new DateTime('today', $tz);
     $days_to_add = (6 - (int)$today->format('w') + 7) % 7;
     $saturday = clone $today;
     $saturday->modify("+$days_to_add days");
@@ -47,7 +52,7 @@ function csv_group_viewer_get_delimiter() {
 function csv_group_viewer_find_target_column($header_line, $target_date_csv) {
     $parts = explode('/', $target_date_csv);
     if (count($parts) !== 2) {
-        return [-1, ''];
+        return [null, ''];
     }
 
     $target_day   = (int) $parts[0];
@@ -62,7 +67,7 @@ function csv_group_viewer_find_target_column($header_line, $target_date_csv) {
         }
     }
 
-    return [-1, ''];
+    return [null, ''];
 }
 
 /**
@@ -73,6 +78,11 @@ function csv_group_viewer_find_target_column($header_line, $target_date_csv) {
  * @return array Un tableau de groupes avec leurs membres, et un log de debug.
  */
 function csv_group_viewer_process_rows($lines, $header_line_index, $target_col_index, $delimiter = ';') {
+    // Guard: si aucune colonne cible n'est trouvée, retourner un résultat vide
+    if ($target_col_index === null) {
+        return ['groups' => [], 'group_map' => [], 'debug_log' => []];
+    }
+
     $groups = [];
     $group_map = [
         'B' => 'Balade',

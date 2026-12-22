@@ -3,7 +3,7 @@
 Contributors: Nicolas Charrier
 Tested up to: 6.4
 Requires at least: 5.0
-Stable tag: 3.31
+Stable tag: 3.31.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,6 +115,10 @@ Le tableau utilise des couleurs alternées pour une meilleure lisibilité et aff
 - Les noms des encadrants ne sont pris que depuis la colonne C (index 2).
 
 == Changelog ==
+
+=== 3.31.1 (21 décembre 2026) ===
+* Nouvelle fonctionnalité : Ajout d'un sélecteur de samedi dans le tableau compact pour choisir quelle semaine afficher
+* Amélioration : Le samedi par défaut sélectionné correspond à la date calculée par le plugin
 
 === 3.30 (13 décembre 2026) ===
 * Sécurité : Ajout de validation MIME explicite avec wp_check_filetype_and_ext()
