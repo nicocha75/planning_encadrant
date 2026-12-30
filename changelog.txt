@@ -1,5 +1,12 @@
 === Changelog CSV Group Viewer ===
 
+Version 3.31.7 (30 décembre 2026) - Correction du lien du sélecteur de samedi
+==============================================================================
+
+* Correction : Erreur "Page introuvable" lors de la sélection d'un samedi
+* Le séparateur d'URL est désormais correctement calculé (? si absent de REQUEST_URI, & sinon)
+* Sécurité : Échappement de l'URL via esc_js() avant injection dans le JavaScript inline
+
 Version 3.31.6 (30 décembre 2026) - Lisibilité des tableaux
 ============================================================
 

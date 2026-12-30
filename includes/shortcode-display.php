@@ -152,7 +152,13 @@ function csv_group_viewer_display() {
     $selected_col_index = csv_group_viewer_find_target_column($header_line, $selected_target_date)[0];
 
     // Générer les options de date pour le formulaire (placé au-dessus du tableau compact)
-    $date_options_html = '<select name="csv_saturday" style="padding: 5px; font-size: 13px;" onchange="window.location.href=\''.$_SERVER['REQUEST_URI'].'\'+\'&csv_saturday=\'+this.value;">';
+    // Construire l'URL de base avec le bon séparateur (? ou &) pour éviter
+    // un lien invalide lorsque REQUEST_URI ne contient pas de query string.
+    $request_uri   = isset($_SERVER['REQUEST_URI']) ? wp_unslash($_SERVER['REQUEST_URI']) : '';
+    $url_separator = (false !== strpos($request_uri, '?')) ? '&' : '?';
+    $saturday_url  = esc_js($request_uri . $url_separator . 'csv_saturday=');
+
+    $date_options_html = '<select name="csv_saturday" style="padding: 5px; font-size: 13px;" onchange="window.location.href=\''.$saturday_url.'\'+this.value;">';
     foreach ($saturday_options as $offset => $sat_date) {
         $selected = ($offset == $selected_saturday_offset) ? " selected" : "";
         $date_options_html .= "<option value=\"$offset\"$selected>" . $saturday_labels[$offset] . "</option>";

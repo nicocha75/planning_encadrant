@@ -3,7 +3,7 @@
 Contributors: Nicolas Charrier
 Tested up to: 6.4
 Requires at least: 5.0
-Stable tag: 3.31.6
+Stable tag: 3.31.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,6 +115,9 @@ Le tableau utilise des couleurs alternées pour une meilleure lisibilité et aff
 - Les noms des encadrants ne sont pris que depuis la colonne C (index 2).
 
 == Changelog ==
+
+=== 3.31.7 (30 décembre 2026) ===
+* Correction : Erreur "Page introuvable" lors de la sélection d'un samedi — le séparateur d'URL (? ou &) est désormais calculé à partir de REQUEST_URI et la valeur est échappée
 
 === 3.31.6 (30 décembre 2026) ===
 * Amélioration : Grisage léger (une ligne sur deux, couleur #f0f0f0) dans les tableaux principal et compact pour améliorer la lisibilité
