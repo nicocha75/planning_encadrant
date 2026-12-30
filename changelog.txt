@@ -1,5 +1,10 @@
 === Changelog CSV Group Viewer ===
 
+Version 3.31.6 (30 décembre 2026) - Lisibilité des tableaux
+============================================================
+
+* Amélioration : Grisage léger (une ligne sur deux, couleur #f0f0f0) dans les tableaux principal et compact pour améliorer la lisibilité
+
 Version 3.31.5 (21 décembre 2026) - Ajout d'un sélecteur de samedi dans l'interface
 ============================================================================
 

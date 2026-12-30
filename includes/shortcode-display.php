@@ -104,7 +104,7 @@ function csv_group_viewer_display() {
         $people = isset($groups[$name]) ? $groups[$name] : [];
         
         // Style pour les lignes alternées (grisées)
-        $bg_color = ($count % 2 === 0) ? "#ffffff" : "#f9f9f9";
+        $bg_color = ($count % 2 === 0) ? "#ffffff" : "#f0f0f0";
         
         $output .= "<tr style='background-color: $bg_color;'>";
         $output .= "<td style='border: 1px solid #ccc; padding: 12px; font-weight: bold;'>" . esc_html($name) . "</td>";
@@ -188,7 +188,7 @@ function csv_group_viewer_display() {
         $selected_count = 0;
         foreach ($selected_group_map as $name) {
             $people      = isset($selected_groups[$name]) ? $selected_groups[$name] : [];
-            $bg_color    = ($selected_count % 2 === 0) ? "#ffffff" : "#f9f9f9";
+            $bg_color    = ($selected_count % 2 === 0) ? "#ffffff" : "#f0f0f0";
             $people_list = empty($people) ? "Aucun" : implode('<br>', array_map('esc_html', $people));
 
             $output .= "<tr style='background-color: $bg_color;'>";
